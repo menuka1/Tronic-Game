@@ -1,0 +1,12 @@
+# Prefer pointing the virtual host DocumentRoot at /public.
+# If the host only allows the project root, this forwards everything into /public,
+# so .env, app/, config/, storage/ and database/ are never served.
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^public/ - [L]
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>

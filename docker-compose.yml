@@ -1,0 +1,15 @@
+# Local development database only. Not for production.
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: devroot
+      MYSQL_DATABASE: techquest
+      MYSQL_USER: techquest
+      MYSQL_PASSWORD: devpass
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+volumes:
+  dbdata:

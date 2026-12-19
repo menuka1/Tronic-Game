@@ -1,0 +1,11 @@
+.env
+storage/logs/*
+storage/exports/*
+storage/private_uploads/*
+storage/mail/*
+storage/sessions/*
+!storage/*/.gitkeep
+public/uploads/*
+!public/uploads/.htaccess
+dev-accounts.local.txt
+codes-1000.local.csv

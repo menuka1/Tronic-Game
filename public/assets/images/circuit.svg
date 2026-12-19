@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" fill="none" stroke="#FF6A00" stroke-opacity=".07" stroke-width="1.5">
+<path d="M0 40h60l20 20h50v40M240 40h-40l-20-20h-40M30 240v-60l20-20h40M160 240v-40l30-30h50M0 130h30l20-20M130 100h40l20 20v30M90 160v30h30v50M120 0v20"/>
+<g fill="#FF6A00" fill-opacity=".1" stroke="none"><circle cx="130" cy="100" r="4"/><circle cx="90" cy="160" r="4"/><circle cx="190" cy="150" r="4"/><circle cx="50" cy="110" r="4"/><circle cx="140" cy="20" r="4"/><circle cx="120" cy="20" r="3"/></g>
+</svg>

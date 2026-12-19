@@ -1,0 +1,50 @@
+# On every push to main: run the tests, and only if they pass upload the changed files
+# to InfinityFree. Needs repository secrets FTP_SERVER, FTP_USERNAME and FTP_PASSWORD.
+name: Test and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run tests
+        run: |
+          sudo systemctl start mysql
+          TEST_DB_PORT=3306 TEST_DB_ADMIN_PASS=root php tests/run.php
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          # If the first upload fails with a TLS error, change ftps to ftp.
+          protocol: ftps
+          server-dir: htdocs/
+          # .env lives only on the server and is never uploaded or removed.
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            tests/**
+            docs/**
+            docker-compose.yml
+            README.md
+            .env*
+            dev-accounts.local.txt
